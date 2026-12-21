@@ -1,0 +1,467 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>Minhas Finanças — Promoção de final de ano</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#eef6f1; --bg2:#e2efe6; --card:#ffffff; --line:#cfded4;
+    --text:#0a1f16; --muted:#47604f;
+    --green:#0b8f62; --green-bright:#2ee6a6; --deep:#04140e;
+    --gold:#9a6a00; --gold-bg:#ffe9a8; --red:#c62f2f;
+    --shadow:0 18px 44px rgba(4,40,26,.16);
+    --phone-bg:#0a0e13; --phone-card:#12181f; --phone-line:#232a35;
+    --phone-text:#f4f6fb; --phone-muted:#9aa3b2;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#04140e; --bg2:#07231a; --card:#0a241a; --line:#17402f;
+      --text:#eefaf3; --muted:#a7c4b4;
+      --green:#2ee6a6; --gold:#ffc857; --gold-bg:#3a2c07; --red:#ff8a8a;
+      --shadow:0 18px 44px rgba(0,0,0,.45);
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; background:var(--bg); color:var(--text);
+    font-family:"Public Sans",system-ui,sans-serif; font-size:17px; line-height:1.55;
+    padding-bottom:calc(84px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));
+  }
+  h1,h2,h3{font-family:"Bricolage Grotesque","Public Sans",sans-serif; line-height:1.08; margin:0}
+  p{margin:0}
+  .wrap{max-width:1120px; margin:0 auto; padding:0 20px}
+
+  /* promo strip */
+  .strip{
+    background:var(--deep); color:#eafff4; text-align:center;
+    padding:10px 16px; font-weight:600; font-size:15px;
+  }
+  .strip b{color:var(--green-bright)}
+  .strip .gold{color:#ffc857}
+
+  /* hero */
+  .hero{
+    background:
+      radial-gradient(720px 420px at 88% -10%, rgba(46,230,166,.28), transparent 62%),
+      radial-gradient(560px 380px at -10% 30%, rgba(255,200,87,.20), transparent 60%),
+      linear-gradient(180deg,var(--bg2),var(--bg));
+    padding:44px 0 56px; overflow:hidden;
+  }
+  .hero-grid{display:grid; grid-template-columns:1.05fr .95fr; gap:44px; align-items:center}
+  .brand{display:flex; align-items:center; gap:14px; margin-bottom:26px}
+  .brand img{width:58px; height:58px; border-radius:15px; box-shadow:var(--shadow)}
+  .brand .name{font-family:"Bricolage Grotesque",sans-serif; font-weight:800; font-size:24px; line-height:1.1}
+  .brand .sub{color:var(--muted); font-size:14.5px}
+  h1{font-size:clamp(38px,6vw,62px); font-weight:800; letter-spacing:-.01em}
+  h1 .hl{color:var(--green)}
+  .lede{margin-top:18px; font-size:19px; color:var(--muted); max-width:34em}
+  .price-row{display:flex; flex-wrap:wrap; align-items:baseline; gap:12px 16px; margin-top:30px}
+  .de{color:var(--muted); font-size:19px}
+  .de s{text-decoration-color:var(--red); text-decoration-thickness:2px}
+  .por{font-family:"Bricolage Grotesque",sans-serif; font-weight:800; font-size:56px; line-height:1; color:var(--green)}
+  .por small{font-size:22px; font-weight:700}
+  .off{
+    background:var(--gold-bg); color:var(--gold); font-weight:700; font-size:14.5px;
+    padding:6px 12px; border-radius:999px; align-self:center;
+  }
+  .cta-row{display:flex; flex-wrap:wrap; gap:14px; align-items:center; margin-top:24px}
+  .cta{
+    display:inline-flex; align-items:center; justify-content:center; gap:10px;
+    min-height:58px; padding:14px 30px; border:0; border-radius:16px; cursor:pointer;
+    background:var(--green-bright); color:#04140e; text-decoration:none;
+    font-family:"Public Sans",sans-serif; font-weight:700; font-size:18px;
+    box-shadow:0 12px 28px rgba(11,143,98,.35);
+  }
+  .cta:active{transform:translateY(1px)}
+  .cta-note{color:var(--muted); font-size:14.5px; max-width:26em}
+  .notice{
+    display:none; margin-top:16px; max-width:34em; padding:14px 16px; border-radius:14px;
+    background:var(--gold-bg); color:var(--text); border:1px solid var(--gold); font-size:15.5px;
+  }
+  .notice.show{display:block}
+  .mini-points{display:flex; flex-wrap:wrap; gap:8px 22px; margin-top:26px; color:var(--muted); font-size:15px; font-weight:600}
+  .mini-points span::before{content:"✓ "; color:var(--green); font-weight:800}
+
+  /* phone mockup */
+  .phone-col{display:flex; flex-direction:column; align-items:center; gap:14px}
+  .phone{
+    width:min(330px,88vw); background:var(--phone-bg); border-radius:42px; padding:14px;
+    border:1px solid var(--phone-line); box-shadow:var(--shadow); color:var(--phone-text);
+  }
+  .screen{background:var(--phone-bg); border-radius:32px; overflow:hidden}
+  .notch{width:110px; height:22px; background:#000; border-radius:0 0 14px 14px; margin:0 auto}
+  .scr{padding:16px 18px 20px}
+  .scr-top{display:flex; justify-content:space-between; align-items:center; color:var(--phone-muted); font-size:13px; font-weight:600}
+  .scr-top .mes{color:var(--phone-text); font-size:15px}
+  .saldo-lbl{margin-top:18px; color:var(--phone-muted); font-size:13px; font-weight:600; letter-spacing:.04em; text-transform:uppercase}
+  .saldo{font-family:"Bricolage Grotesque",sans-serif; font-size:40px; font-weight:800; color:var(--green-bright); line-height:1.1}
+  .duo{display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:14px}
+  .mini{background:var(--phone-card); border:1px solid var(--phone-line); border-radius:16px; padding:12px 14px}
+  .mini .k{color:var(--phone-muted); font-size:12.5px; font-weight:600}
+  .mini .v{font-weight:700; font-size:17px; margin-top:2px}
+  .mini .v.in{color:var(--green-bright)} .mini .v.out{color:#ff6b6b}
+  .chart{background:var(--phone-card); border:1px solid var(--phone-line); border-radius:16px; padding:14px; margin-top:10px}
+  .chart .k{color:var(--phone-muted); font-size:12.5px; font-weight:600; margin-bottom:12px}
+  .bars{display:flex; align-items:flex-end; gap:8px; height:74px}
+  .bars i{flex:1; border-radius:6px 6px 3px 3px; background:#2a3442; display:block}
+  .bars i.hot{background:var(--green-bright)}
+  .bars i.warm{background:#ffc857}
+  .cats{margin-top:10px; display:grid; gap:8px}
+  .cat{display:flex; justify-content:space-between; align-items:center; background:var(--phone-card); border:1px solid var(--phone-line); border-radius:14px; padding:10px 14px; font-size:14.5px}
+  .cat .dot{display:inline-block; width:10px; height:10px; border-radius:3px; margin-right:9px}
+  .cat b{font-size:14.5px}
+  .tabbar{display:flex; justify-content:space-around; border-top:1px solid var(--phone-line); padding:12px 6px 4px; margin-top:16px; color:var(--phone-muted); font-size:12px; font-weight:600}
+  .tabbar .on{color:var(--green-bright)}
+  .tabbar .plus{background:var(--green-bright); color:#04140e; width:34px; height:34px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:20px; margin-top:-8px}
+  .phone-cap{color:var(--muted); font-size:13.5px; text-align:center}
+
+  /* sections */
+  section{padding:60px 0}
+  .sec-head{max-width:44em}
+  h2{font-size:clamp(30px,4.4vw,44px); font-weight:800}
+  .sec-head p{margin-top:14px; color:var(--muted); font-size:18px}
+
+  .features{margin-top:38px; display:grid; grid-template-columns:1fr 1fr; gap:0 48px}
+  .feat{display:flex; gap:16px; padding:20px 0; border-top:1px solid var(--line)}
+  .feat .ic{
+    flex:0 0 46px; width:46px; height:46px; border-radius:14px; display:flex;
+    align-items:center; justify-content:center; background:var(--bg2); border:1px solid var(--line);
+  }
+  .feat .ic svg{width:24px; height:24px; stroke:var(--green); fill:none; stroke-width:1.9; stroke-linecap:round; stroke-linejoin:round}
+  .feat h3{font-size:19px; font-weight:700}
+  .feat p{color:var(--muted); font-size:15.5px; margin-top:4px}
+
+  .steps{background:var(--bg2); border-top:1px solid var(--line); border-bottom:1px solid var(--line)}
+  .step-grid{margin-top:38px; display:grid; grid-template-columns:repeat(3,1fr); gap:22px}
+  .step{background:var(--card); border:1px solid var(--line); border-radius:20px; padding:26px}
+  .step .n{
+    font-family:"Bricolage Grotesque",sans-serif; font-weight:800; font-size:17px;
+    width:38px; height:38px; border-radius:50%; display:flex; align-items:center; justify-content:center;
+    background:var(--deep); color:var(--green-bright); margin-bottom:16px;
+  }
+  .step h3{font-size:20px; font-weight:700}
+  .step p{color:var(--muted); font-size:15.5px; margin-top:8px}
+
+  /* price card */
+  .offer{display:grid; grid-template-columns:1.1fr .9fr; gap:44px; align-items:center}
+  .offer ul{list-style:none; margin:24px 0 0; padding:0; display:grid; gap:12px; font-size:16.5px}
+  .offer li{padding-left:32px; position:relative}
+  .offer li::before{
+    content:"✓"; position:absolute; left:0; top:0; width:22px; height:22px; border-radius:50%;
+    background:var(--green-bright); color:#04140e; font-weight:800; font-size:13px;
+    display:flex; align-items:center; justify-content:center;
+  }
+  .price-card{
+    background:var(--deep); color:#eafff4; border-radius:26px; padding:34px 32px;
+    box-shadow:var(--shadow); position:relative; overflow:hidden;
+  }
+  .price-card::after{
+    content:""; position:absolute; width:300px; height:300px; border-radius:50%;
+    background:radial-gradient(circle, rgba(46,230,166,.35), transparent 65%);
+    top:-140px; right:-100px; pointer-events:none;
+  }
+  .price-card .tag{
+    display:inline-block; background:#ffc857; color:#3a2c07; font-weight:700; font-size:14px;
+    padding:6px 14px; border-radius:999px; position:relative; z-index:1;
+  }
+  .price-card .de{color:#a7c4b4; margin-top:22px; position:relative; z-index:1}
+  .price-card .de s{text-decoration-color:#ff6b6b}
+  .price-card .por{color:var(--green-bright); font-size:72px; position:relative; z-index:1}
+  .price-card .save{color:#cdeeda; margin-top:10px; font-size:16px; position:relative; z-index:1}
+  .price-card .cta{width:100%; margin-top:26px; position:relative; z-index:1}
+  .price-card .via{text-align:center; color:#a7c4b4; font-size:14px; margin-top:14px; position:relative; z-index:1}
+
+  /* faq */
+  .faq{max-width:820px}
+  details{border-top:1px solid var(--line); padding:6px 0}
+  details:last-of-type{border-bottom:1px solid var(--line)}
+  summary{
+    cursor:pointer; font-weight:700; font-size:17.5px; padding:14px 36px 14px 0;
+    list-style:none; position:relative; min-height:44px; display:flex; align-items:center;
+  }
+  summary::-webkit-details-marker{display:none}
+  summary::after{content:"+"; position:absolute; right:4px; font-size:26px; color:var(--green); font-weight:700}
+  details[open] summary::after{content:"–"}
+  details p{color:var(--muted); padding:0 0 18px; max-width:46em}
+
+  footer{padding:36px 0 10px; color:var(--muted); font-size:14.5px; border-top:1px solid var(--line)}
+  footer .wrap{display:flex; flex-wrap:wrap; gap:8px 28px; justify-content:space-between}
+
+  /* sticky buy bar */
+  .buybar{
+    position:fixed; left:0; right:0; bottom:0; z-index:20;
+    background:color-mix(in srgb, var(--bg) 88%, transparent);
+    backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px);
+    border-top:1px solid var(--line);
+    padding:10px 16px calc(10px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));
+  }
+  .buybar-in{max-width:1120px; margin:0 auto; display:flex; align-items:center; gap:16px}
+  .buybar .p{line-height:1.15}
+  .buybar .p .old{color:var(--muted); font-size:13.5px}
+  .buybar .p .old s{text-decoration-color:var(--red)}
+  .buybar .p .new{font-family:"Bricolage Grotesque",sans-serif; font-weight:800; font-size:26px; color:var(--green)}
+  .buybar .cta{flex:1; min-height:54px; font-size:17px; padding:12px 18px}
+  @media (min-width:900px){ .buybar .cta{flex:0 0 auto; margin-left:auto; padding:12px 34px} }
+
+  @media (max-width:860px){
+    .hero{padding:32px 0 44px}
+    .hero-grid{grid-template-columns:1fr; gap:40px}
+    .features{grid-template-columns:1fr}
+    .step-grid{grid-template-columns:1fr}
+    .offer{grid-template-columns:1fr; gap:34px}
+    section{padding:46px 0}
+    .por{font-size:48px}
+    .price-card .por{font-size:60px}
+  }
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto}
+    .cta:active{transform:none}
+  }
+</style>
+</head>
+<body>
+
+<div class="strip"><span class="gold">Promoção de final de ano</span> — de <s>R$ 37,00</s> por <b>R$ 9,90</b></div>
+
+<header class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="brand">
+        <img src="data:image/png;base64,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" alt="Ícone do aplicativo Minhas Finanças" width="58" height="58">
+        <div>
+          <div class="name">Minhas Finanças</div>
+          <div class="sub">Controle financeiro no celular, sem complicação</div>
+        </div>
+      </div>
+      <h1>Comece 2027 sabendo <span class="hl">para onde vai o seu dinheiro</span>.</h1>
+      <p class="lede">Um aplicativo direto ao ponto para anotar entradas e gastos, acompanhar contas fixas e parcelas, guardar para a reserva e bater a sua meta — tudo numa tela só, no seu celular.</p>
+
+      <div class="price-row">
+        <span class="de">De <s>R$ 37,00</s> por</span>
+        <span class="por"><small>R$</small> 9,90</span>
+        <span class="off">73% de desconto · você economiza R$ 27,10</span>
+      </div>
+
+      <div class="cta-row">
+        <button class="cta" type="button" data-buy>Quero começar por R$ 9,90</button>
+        <p class="cta-note">Pagamento processado pela Kiwify, com acesso liberado após a confirmação da compra.</p>
+      </div>
+      <div class="notice" data-notice role="status"></div>
+
+      <div class="mini-points">
+        <span>Funciona no celular</span>
+        <span>Ícone na tela inicial</span>
+        <span>Seus dados ficam no seu aparelho</span>
+      </div>
+    </div>
+
+    <div class="phone-col">
+      <div class="phone" aria-hidden="true">
+        <div class="screen">
+          <div class="notch"></div>
+          <div class="scr">
+            <div class="scr-top"><span>‹</span><span class="mes">janeiro de 2027</span><span>›</span></div>
+            <div class="saldo-lbl">Saldo do mês</div>
+            <div class="saldo">R$ 1.284,50</div>
+            <div class="duo">
+              <div class="mini"><div class="k">Entradas</div><div class="v in">R$ 3.900,00</div></div>
+              <div class="mini"><div class="k">Gastos</div><div class="v out">R$ 2.615,50</div></div>
+            </div>
+            <div class="chart">
+              <div class="k">Gastos por semana</div>
+              <div class="bars">
+                <i style="height:38%"></i><i style="height:62%"></i><i class="warm" style="height:84%"></i>
+                <i style="height:50%"></i><i class="hot" style="height:100%"></i><i style="height:44%"></i><i style="height:58%"></i>
+              </div>
+            </div>
+            <div class="cats">
+              <div class="cat"><span><span class="dot" style="background:#ffc857"></span>Mercado</span><b>R$ 812,30</b></div>
+              <div class="cat"><span><span class="dot" style="background:#4da3ff"></span>Transporte</span><b>R$ 340,00</b></div>
+              <div class="cat"><span><span class="dot" style="background:#9b7bea"></span>Contas da casa</span><b>R$ 521,75</b></div>
+            </div>
+            <div class="tabbar"><span class="on">Painel</span><span>Extrato</span><span class="plus">+</span><span>Contas</span><span>Mais</span></div>
+          </div>
+        </div>
+      </div>
+      <p class="phone-cap">Tela do painel com dados de exemplo — o app também abre assim para você explorar antes de lançar os seus.</p>
+    </div>
+  </div>
+</header>
+
+<main>
+<section>
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Tudo o que você precisa para fechar o mês no azul</h2>
+      <p>Nada de planilha complicada nem de aplicativo cheio de telas. Você anota, o Minhas Finanças organiza — e você enxerga o mês inteiro de uma vez.</p>
+    </div>
+
+    <div class="features">
+      <div class="feat">
+        <div class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 9h18M8 15h5"/></svg></div>
+        <div><h3>Painel do mês</h3><p>Saldo, entradas e gastos do mês na primeira tela, com comparação com o mês passado para você ver se melhorou.</p></div>
+      </div>
+      <div class="feat">
+        <div class="ic"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg></div>
+        <div><h3>Para onde foi o dinheiro</h3><p>Gastos agrupados por categoria e por forma de pagamento — Pix, débito, crédito ou dinheiro. É aqui que o vazamento aparece.</p></div>
+      </div>
+      <div class="feat">
+        <div class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4M9 16l2 2 4-4"/></svg></div>
+        <div><h3>Contas fixas sob controle</h3><p>Cadastre aluguel, luz, internet e o resto uma vez só. Todo mês é só marcar o que já pagou — e o app avisa o que está atrasado.</p></div>
+      </div>
+      <div class="feat">
+        <div class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="3"/><path d="M3 10h18M7 15h4"/></svg></div>
+        <div><h3>Parcelas e compromissos futuros</h3><p>Compras parceladas entram no cálculo mês a mês, e você enxerga quanto dos próximos meses já está comprometido antes de gastar.</p></div>
+      </div>
+      <div class="feat">
+        <div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/></svg></div>
+        <div><h3>Reserva e meta</h3><p>Defina sua meta e acompanhe a reserva de emergência crescendo. Guardou ou retirou, fica registrado.</p></div>
+      </div>
+      <div class="feat">
+        <div class="ic"><svg viewBox="0 0 24 24"><path d="M12 3v18M5 8c0-1.7 3.1-3 7-3s7 1.3 7 3-3.1 3-7 3-7 1.3-7 3 3.1 3 7 3 7-1.3 7-3"/></svg></div>
+        <div><h3>Limite de gastos por semana</h3><p>Um teto semanal simples para o gasto do dia a dia não estourar o mês sem você perceber.</p></div>
+      </div>
+      <div class="feat">
+        <div class="ic"><svg viewBox="0 0 24 24"><path d="M5 4h14v16H5zM9 8h6M9 12h6M9 16h4"/></svg></div>
+        <div><h3>Extrato com filtro por data</h3><p>Todos os lançamentos do mês, agrupados por dia. Quer rever um dia específico? Escolha no calendário e pronto.</p></div>
+      </div>
+      <div class="feat">
+        <div class="ic"><svg viewBox="0 0 24 24"><path d="M12 4v11M7 11l5 5 5-5M4 20h16"/></svg></div>
+        <div><h3>Backup e planilha</h3><p>Exporte um backup completo dos seus dados, restaure quando trocar de aparelho e baixe o extrato do mês em CSV para abrir como planilha.</p></div>
+      </div>
+      <div class="feat">
+        <div class="ic"><svg viewBox="0 0 24 24"><rect x="7" y="3" width="10" height="18" rx="2.5"/><path d="M11 18h2"/></svg></div>
+        <div><h3>Na tela inicial, como app de loja</h3><p>Adicione à tela inicial do celular e abra com um toque, com ícone próprio. Tema claro ou escuro e opção de texto grande.</p></div>
+      </div>
+      <div class="feat">
+        <div class="ic"><svg viewBox="0 0 24 24"><path d="M12 21s-7-4.6-9.3-9A5.4 5.4 0 0 1 12 6.5 5.4 5.4 0 0 1 21.3 12C19 16.4 12 21 12 21z"/></svg></div>
+        <div><h3>Frase do dia para manter o foco</h3><p>Todo dia uma frase nova — versículos e ideias de livros de finanças — para lembrar por que você está se organizando.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="steps">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Como funciona</h2>
+      <p>Da compra ao primeiro lançamento em poucos minutos.</p>
+    </div>
+    <div class="step-grid">
+      <div class="step">
+        <div class="n">1</div>
+        <h3>Compre pela Kiwify</h3>
+        <p>Toque no botão de compra e finalize o pagamento na Kiwify, a plataforma que processa a venda com segurança.</p>
+      </div>
+      <div class="step">
+        <div class="n">2</div>
+        <h3>Receba o acesso</h3>
+        <p>Com o pagamento confirmado, você recebe o acesso ao Minhas Finanças e já pode abrir no celular.</p>
+      </div>
+      <div class="step">
+        <div class="n">3</div>
+        <h3>Comece janeiro organizado</h3>
+        <p>Adicione o app à tela inicial, cadastre suas contas fixas e faça o primeiro lançamento. O ano novo começa com as contas em dia.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="oferta">
+  <div class="wrap offer">
+    <div>
+      <h2>Promoção de final de ano: o ano novo começa com as contas organizadas</h2>
+      <p style="margin-top:14px;color:var(--muted);font-size:18px">O preço normal do Minhas Finanças é R$ 37,00. Na promoção de final de ano, você garante o seu por R$ 9,90 — menos do que muita gente gasta num lanche, para enxergar o dinheiro do mês inteiro.</p>
+      <ul>
+        <li>Aplicativo completo: painel, extrato, contas fixas, parcelas, reserva e meta</li>
+        <li>Backup dos seus dados e extrato em planilha (CSV)</li>
+        <li>Tema claro e escuro, com opção de texto grande</li>
+        <li>Seus lançamentos ficam salvos no seu próprio aparelho</li>
+        <li>Pagamento processado pela Kiwify</li>
+      </ul>
+    </div>
+    <div class="price-card">
+      <span class="tag">Promoção de final de ano</span>
+      <p class="de">De <s>R$ 37,00</s> por apenas</p>
+      <div class="por"><small>R$</small> 9,90</div>
+      <p class="save">Você economiza <strong>R$ 27,10</strong> (73% de desconto) garantindo agora, ainda na promoção.</p>
+      <button class="cta" type="button" data-buy>Garantir por R$ 9,90</button>
+      <p class="via">Compra segura pela Kiwify</p>
+      <div class="notice" data-notice role="status" style="position:relative;z-index:1"></div>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:10px">
+  <div class="wrap faq">
+    <h2 style="margin-bottom:26px">Perguntas frequentes</h2>
+
+    <details>
+      <summary>Preciso instalar alguma coisa da loja de aplicativos?</summary>
+      <p>Não. O Minhas Finanças abre no navegador do celular e você pode adicioná-lo à tela inicial, onde ele fica com ícone próprio, igual aos aplicativos da loja. Um toque e ele abre.</p>
+    </details>
+    <details>
+      <summary>Como recebo o aplicativo depois de comprar?</summary>
+      <p>A compra é feita pela Kiwify. Depois que o pagamento é confirmado, a plataforma libera o seu acesso ao Minhas Finanças para você começar a usar.</p>
+    </details>
+    <details>
+      <summary>Meus dados financeiros ficam onde?</summary>
+      <p>No seu próprio aparelho. Os lançamentos que você faz ficam salvos no celular, e você ainda pode exportar um backup completo para guardar onde quiser ou restaurar ao trocar de aparelho.</p>
+    </details>
+    <details>
+      <summary>Serve para quem nunca controlou as finanças?</summary>
+      <p>Serve — foi feito para isso. Você pode começar explorando com os dados de exemplo, cadastrar suas contas fixas e anotar os gastos do dia a dia. O painel mostra o resultado sem você precisar fazer conta nenhuma.</p>
+    </details>
+    <details>
+      <summary>Quanto custa na promoção?</summary>
+      <p>Na promoção de final de ano, de R$ 37,00 por R$ 9,90 — uma economia de R$ 27,10. O pagamento é processado pela Kiwify.</p>
+    </details>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Minhas Finanças — controle financeiro simples no celular.</span>
+    <span>Promoção de final de ano: de R$ 37,00 por R$ 9,90, pela Kiwify.</span>
+  </div>
+</footer>
+
+<div class="buybar">
+  <div class="buybar-in">
+    <div class="p">
+      <div class="old">de <s>R$ 37,00</s></div>
+      <div class="new">R$ 9,90</div>
+    </div>
+    <button class="cta" type="button" data-buy>Quero o Minhas Finanças</button>
+  </div>
+</div>
+
+<script>
+  // Link do checkout da Kiwify.
+  var CHECKOUT_URL = "https://pay.kiwify.com.br/I96uC3V";
+
+  document.querySelectorAll("[data-buy]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      if (CHECKOUT_URL) {
+        window.open(CHECKOUT_URL, "_blank", "noopener");
+        return;
+      }
+      document.querySelectorAll("[data-notice]").forEach(function (n) {
+        n.textContent = "O checkout da Kiwify ainda está sendo configurado — o botão de compra será ligado aqui assim que o link do produto estiver pronto. Preço da promoção: de R$ 37,00 por R$ 9,90.";
+        n.classList.add("show");
+      });
+      var first = document.querySelector("[data-notice].show");
+      if (first) first.scrollIntoView({ behavior: "smooth", block: "center" });
+    });
+  });
+</script>
+</body>
+</html>
